@@ -1,0 +1,28 @@
+{
+    "variables_clinicas": [
+        "fiebre",
+        "sudoracion_nocturna",
+        "perdida_peso",
+        "tos_con_sangre",
+        "edad"
+    ],
+    "dimension_audio": 512,
+    "dimension_pca": 32,
+    "dimension_fusion": 37,
+    "pacientes": 256,
+    "imputacion_binarias": 0.5,
+    "imputacion_edad": "mediana_entrenamiento",
+    "pais_como_variable_predictiva": false,
+    "duracion_tos_incluida": false,
+    "tb_previa_incluida": false,
+    "resultados_laboratorio_incluidos": false,
+    "discrepancias_documentadas": [
+        {
+            "variable": "un_wght_loss",
+            "clase": "NTB",
+            "observado": 28,
+            "publicado": 27
+        }
+    ],
+    "validacion_clinica_independiente": false
+}

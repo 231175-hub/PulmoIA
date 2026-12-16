@@ -1,0 +1,1 @@
+Borrador académico no publicado. El PDF se conserva para revisión privada; confirmar condiciones editoriales y derechos de los elementos gráficos antes de hacerlo público. El proyecto Overleaf se conserva por separado en la entrega original.

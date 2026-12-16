@@ -1,0 +1,3 @@
+# Resultados agregados V4 recuperados
+
+Se copiaron las tablas agregadas y configuraciones de `archive.zip` sin cambiar sus números. El archivo recibido contiene resultados de desarrollo, validación cruzada y transferencia entre dominios; no contiene las carpetas de evaluación reservada final ni el notebook de entrenamiento V4. Por tanto, no permite reproducir por sí solo todas las tablas del artículo. Las predicciones individuales, manifiestos privados, vectores acústicos/clínicos y pesos entrenados no se redistribuyen. `PulmoIA_Backend/PulmoIA_V4_Candidato/metricas_referencia.csv` conserva además las métricas originales del candidato congelado.

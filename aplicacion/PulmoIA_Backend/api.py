@@ -19,7 +19,7 @@ async def test_encoder():
         raise HTTPException(503,detail=f'Error tecnico HeAR: {type(e).__name__}') from e
 @app.post('/analizar-wav')
 async def test_audio(request: Request):
-    if request.headers.get('content-type','').split(';')[0].strip().lower()!='audio/wav':
+    if request.headers.get('content-type','').split(';')[0].strip()!='audio/wav':
         raise HTTPException(415,detail='Se requiere audio/wav')
     body=bytearray()
     async for chunk in request.stream():

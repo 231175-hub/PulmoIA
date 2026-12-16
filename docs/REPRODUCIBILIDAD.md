@@ -1,29 +1,35 @@
 # Guía de reproducción
 
-## Nivel 1 — Comprobación disponible sin datos individuales
+## Nivel 1 — Comprobar los resultados agregados (disponible)
 
-Clonar el repositorio:
+Instalar `requirements-reproduccion.txt`. Ejecutar `python scripts/verificar_metricas.py`. Comprueba las matrices y sus métricas, no recalcula el AUC sin puntuaciones individuales. Ejecutar `python scripts/comparacion_bibliografica.py` para reconstruir la comparación descriptiva publicada en el borrador.
+
+## Nivel 2 — Recalcular métricas históricas y figuras con respaldo autorizado
+
+Conservar el ZIP privado original fuera del repositorio. El archivo de referencia inspeccionado contiene la carpeta `PulmoIA_V4/` y 51 archivos. Ejecutar desde la raíz:
 
 ```bash
-git clone https://github.com/231175-hub/PulmoIA.git
-cd PulmoIA
-python scripts/verificar_metricas.py
+python scripts/verificar_respaldo.py /ruta/al/respaldo.zip
+python scripts/metricas_clasificacion.py /ruta/al/respaldo.zip
+python scripts/generar_figuras.py /ruta/al/respaldo.zip
 ```
 
-El script utiliza solamente la biblioteca estándar de Python. Verifica las métricas derivadas de matrices de confusión. No recalcula AUC sin puntuaciones individuales.
+En Windows utilizar la ruta real entre comillas. Los scripts escriben gráficos en `scripts/figuras/` y métricas agregadas en `scripts/`. La comprobación SHA-256 no deserializa el modelo. RC2 y la ROC OOF se recalculan con predicciones guardadas. Las métricas de V4-RC1 sobre los 120 participantes se reconstruyen a partir de conteos agregados del manuscrito; el respaldo inspeccionado no contiene las predicciones individuales reservadas. No subir el ZIP ni las tablas individuales.
 
-## Nivel 2 — Reproducción de experimentos históricos (pendiente de carga de archivos)
+## Nivel 3 — Reproducir entrenamiento desde Kaggle (parcial: V1–V3 disponibles)
 
-El paquete local contiene 15 notebooks V1–V3. Las etapas V1 son exploración, preprocesamiento, entrenamiento, evaluación, exploración TBscreen, preprocesamiento TBscreen, evaluación externa y prototipo. V2 comprende auditoría, transfer learning, ampliación, HeAR, evaluación final y evaluación externa. V3 incluye entrenamiento multidominio. Restaurar los inputs y outputs de cada etapa en Kaggle, con permisos y dependencias originales. No cambiar las particiones ni utilizar etiquetas de prueba para ajustar hiperparámetros.
+Usar los datasets autorizados y los 15 notebooks recuperados, con sus versiones y dependencias originales. Orden: `notebooks/ORDEN_DE_LECTURA.md`. Restaurar los inputs/outputs de cada etapa según los notebooks, semilla y particiones originales. Verificar separación por participante, no por fragmento. No cambiar particiones, umbrales ni pesos para maximizar resultados de evaluación. Conservar el encoder `google/hear-pytorch` en la revisión `f791cd42437c3e268c8ac84707e3508900f65f1a`; comprobar la configuración y el SHA-256 de preprocesamiento antes de ejecutar. El esquema V4 es HeAR congelado, normalización individual, PCA32, SVM RBF, regresión logística clínica y fusión tardía. Los parámetros finales se documentan en `config/configuracion.json`. No se dispone todavía del notebook/código completo que crea el candidato congelado ni de todos los artefactos intermedios: no se garantiza reproducción completa a partir de este paquete.
 
-## Nivel 3 — Reproducir V4-RC1 (parcial)
+## Nivel 4 — Inferencia local y Android (código disponible; pesos pendientes)
 
-Encoder google/hear-pytorch congelado, revisión f791cd42437c3e268c8ac84707e3508900f65f1a; normalización individual, PCA32, SVM RBF, regresión logística clínica y fusión tardía. El código completo de entrenamiento V4 y los pesos autorizados todavía no están disponibles públicamente. La evaluación posterior comprende 120 participantes, reservados del entrenamiento directo V4, pero utilizados en versiones anteriores. No constituye una validación totalmente independiente.
+El código se encuentra en `aplicacion/PulmoIA_Backend` y `aplicacion/PulmoIA_Android`. Seguir `aplicacion/LEEME_EJECUCION.md`. Restaurar ambos modelos autorizados de RC2 y V4-RC1: el motor acústico reutiliza RC2. Windows + Python, dependencias del backend original, JDK 21, Gradle 8.11.1, ADB. La aplicación usa el backend local del PC, no un modelo embebido en el APK; puertos 8000 y 8001 mediante ADB reverse. Usar los scripts de inicio originales después de revisarlos. Restaurar únicamente un modelo autorizado y verificar su hash; nunca cargar joblib de una fuente no confiable. Comparar las salidas con el respaldo posterior de los 120 participantes (`predicciones_reservados_privadas.csv`) si se dispone de acceso autorizado. Documentar diferencias numéricas, métricas, entorno y revisión. No ajustar umbrales en evaluación.
 
-## Nivel 4 — Aplicación (pendiente de carga del código fuente)
+El extractor de clips `scripts/extraer_audios_demo.py` está bloqueado por defecto hasta confirmar permisos de uso; solo opera localmente en Kaggle privado. No subir WAV ni outputs. Los ejemplos no son diagnósticos.
 
-El prototipo utiliza Windows con backend Python y Android con WebView; ADB reverse en los puertos 8000 y 8001. JDK 21 y Gradle 8.11.1. Requiere pesos autorizados RC2 y V4-RC1, verificados por hash, y acceso autorizado a HeAR. No cargar archivos joblib de origen no confiable. No se redistribuyen respaldos privados.
+## Entorno de análisis
 
-## Estado
+`requirements-reproduccion.txt` documenta las versiones comprobadas en este entorno para análisis/figuras. No es un entorno bloqueado de entrenamiento ni del backend. Las dependencias y versiones históricas de los notebooks deben recuperarse de los originales.
 
-Las métricas agregadas se pueden comprobar; no se ha completado la reproducción integral desde cero. No se incluyen datos clínicos individuales, grabaciones ni pesos de redistribución pendiente. Uso exclusivamente de investigación, no diagnóstico.
+## Estado de la revisión
+
+Se validó el esquema de 15 notebooks (129 celdas de código no vacías, sin salidas almacenadas), y la sintaxis de los siete archivos Python de aplicación. No se ejecutaron notebooks ni inferencia ni se compiló Android. El respaldo V4 anterior contiene el peso congelado con SHA-256 coincidente, pero no el notebook V4 ni las referencias de los 120 participantes. Los pasos que dependen de esos archivos siguen pendientes.

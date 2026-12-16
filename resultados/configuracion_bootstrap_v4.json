@@ -1,0 +1,13 @@
+{
+    "semilla": 42,
+    "remuestreos": 5000,
+    "nivel_confianza": 0.95,
+    "peso_audio": 0.25,
+    "peso_clinica": 0.75,
+    "metodo": "bootstrap_pareado_estratificado",
+    "unidad": "paciente",
+    "modelo_reentrenado": false,
+    "incertidumbre_entrenamiento_incluida": false,
+    "seleccion_candidato_exploratoria": true,
+    "validacion_independiente": false
+}

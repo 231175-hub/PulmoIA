@@ -1,0 +1,26 @@
+{
+    "rama_audio": "HeAR_PCA32_SVM_RBF",
+    "rama_clinica": "LogReg",
+    "variables_clinicas": [
+        "fiebre",
+        "sudoracion_nocturna",
+        "perdida_peso",
+        "tos_con_sangre",
+        "edad"
+    ],
+    "pesos_audio": [
+        0.0,
+        0.1,
+        0.25,
+        0.5,
+        1.0
+    ],
+    "normalizacion_scores": "OOF_entrenamiento",
+    "calibracion": "sigmoide_comun",
+    "sensibilidad_objetivo": 0.9,
+    "especificidad_objetivo": 0.7,
+    "pais_como_entrada_predictiva": false,
+    "validacion_anidada": true,
+    "validacion_independiente": false,
+    "uso_clinico_validado": false
+}

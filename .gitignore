@@ -28,6 +28,7 @@ data/raw/
 .gradle/
 build/
 local.properties
+
 *.rar
 *.7z
 *.csv.private

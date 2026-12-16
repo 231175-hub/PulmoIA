@@ -1,0 +1,20 @@
+{
+    "pacientes": 256,
+    "dimension_embedding": 512,
+    "normalizacion": "individual",
+    "peso_audio_candidato": 0.25,
+    "peso_clinica_candidato": 0.75,
+    "pesos_evaluados": [
+        0.0,
+        0.1,
+        0.25,
+        0.5,
+        1.0
+    ],
+    "particiones_originales": true,
+    "control_clinico_identico": true,
+    "hear_reentrenado": false,
+    "seleccion_exploratoria": true,
+    "validacion_independiente": false,
+    "uso_clinico_validado": false
+}

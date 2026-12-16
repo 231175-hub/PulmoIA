@@ -1,0 +1,42 @@
+{
+    "version": "4.0.0-rc1",
+    "encoder": "google/hear-pytorch",
+    "revision_hear": "f791cd42437c3e268c8ac84707e3508900f65f1a",
+    "sha256_preprocesamiento": "1f2dcc0406e86d1162c97c91782e8488f290b9f41006d7f5fd5035bbf4c88957",
+    "normalizacion": "individual",
+    "frecuencia_hear": 16000,
+    "muestras_hear": 32000,
+    "variables_clinicas": [
+        "fiebre",
+        "sudoracion_nocturna",
+        "perdida_peso",
+        "tos_con_sangre",
+        "edad"
+    ],
+    "peso_audio": 0.25,
+    "peso_clinica": 0.75,
+    "pacientes": 256,
+    "negativos": 153,
+    "positivos": 103,
+    "umbral_fusion": -0.41978991130476784,
+    "umbral_prob_fusion": 0.1966052974208422,
+    "umbral_clinico": -0.5803738879911254,
+    "umbral_prob_clinico": 0.21864365563489246,
+    "modelo_control": "Clinica_LogReg",
+    "seleccion_exploratoria": true,
+    "validacion_independiente": false,
+    "uso_clinico_validado": false,
+    "audio_arbitrario_validado": false,
+    "calibracion": "LogReg ajustada sobre scores OOF de la cohorte de desarrollo",
+    "protocolo_futuro": {
+        "ajustar_con_etiquetas_externas": false,
+        "modificar_pesos_fusion": false,
+        "modificar_umbrales": false,
+        "comparar_con_control_clinico": true,
+        "evaluar_auc": true,
+        "evaluar_sensibilidad": true,
+        "evaluar_especificidad": true,
+        "evaluar_brier": true,
+        "evaluar_calibracion": true
+    }
+}
