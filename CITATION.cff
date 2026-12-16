@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Si utilizas este trabajo, cita el proyecto PulmoIA y su versión correspondiente."
+title: "PulmoIA: análisis acústico y multimodal de la tuberculosis con evaluación de robustez multidispositivo"
+type: software
+authors:
+  - family-names: Espinoza Kquerare
+    given-names: Maykol David
+    affiliation: Universidad Nacional Micaela Bastidas de Apurímac
+repository-code: "https://github.com/231175-hub/PulmoIA"
