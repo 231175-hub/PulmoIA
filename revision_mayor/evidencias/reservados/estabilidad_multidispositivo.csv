@@ -1,0 +1,24 @@
+﻿modalidad,par,metrica,valor,ic95_inf,ic95_sup,replicas_validas
+audio,A-B,pearson_score,0.937975442,0.911005250,0.958825310,5000
+audio,A-B,diferencia_absoluta_media_score,0.131250036,0.113758797,0.149262318,5000
+fusion,A-B,pearson_score,0.997941408,0.997044010,0.998650615,5000
+fusion,A-B,diferencia_absoluta_media_score,0.013608583,0.011345989,0.016052523,5000
+fusion,A-B,concordancia_clasificacion,0.983333333,0.958333333,1.000000000,5000
+clinica_compartida_por_construccion,A-B,concordancia_clasificacion,1.000000000,1.000000000,1.000000000,5000
+audio,A-C,pearson_score,0.782758163,0.691396331,0.853653159,5000
+audio,A-C,diferencia_absoluta_media_score,0.225175326,0.195591845,0.256628687,5000
+fusion,A-C,pearson_score,0.993463862,0.991438604,0.995322167,5000
+fusion,A-C,diferencia_absoluta_media_score,0.022793697,0.019273520,0.026548986,5000
+fusion,A-C,concordancia_clasificacion,0.991666667,0.975000000,1.000000000,5000
+clinica_compartida_por_construccion,A-C,concordancia_clasificacion,1.000000000,1.000000000,1.000000000,5000
+audio,B-C,pearson_score,0.766129136,0.664869486,0.846213192,5000
+audio,B-C,diferencia_absoluta_media_score,0.245322246,0.212316411,0.281231213,5000
+fusion,B-C,pearson_score,0.994051335,0.991677012,0.996108294,5000
+fusion,B-C,diferencia_absoluta_media_score,0.024903240,0.020950570,0.029265106,5000
+fusion,B-C,concordancia_clasificacion,0.975000000,0.941666667,1.000000000,5000
+clinica_compartida_por_construccion,B-C,concordancia_clasificacion,1.000000000,1.000000000,1.000000000,5000
+fusion,promedio A-B/A-C,concordancia_clasificacion,0.987500000,0.970833333,1.000000000,5000
+fusion,A-B menos A-C,delta_concordancia_pareada,-0.008333333,-0.041666667,0.016666667,5000
+fusion,A-B menos B-C,delta_concordancia_pareada,0.008333333,0.000000000,0.025000000,5000
+fusion,A-C menos B-C,delta_concordancia_pareada,0.016666667,0.000000000,0.041666667,5000
+fusion_vs_clinica_compartida,promedio A-B/A-C,delta_concordancia_pareada,-0.012500000,-0.029166667,0.000000000,5000

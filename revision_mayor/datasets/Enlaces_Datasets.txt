@@ -1,0 +1,3 @@
+Zambia: https://www.kaggle.com/datasets/googlehealthai/google-health-ai
+Kenia: https://doi.org/10.5281/zenodo.10431329
+Licencias reportadas: ODbL 1.0 y CC BY 4.0 respectivamente; asociación documental pendiente. No se incluyen datos individuales.

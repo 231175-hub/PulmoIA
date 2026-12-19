@@ -1,0 +1,23 @@
+﻿modalidad,telefono,metrica,recalculado,publicado_redondeado,coincide
+audio,a,auc,0.731910946,0.731900000,True
+audio,b,auc,0.770871985,0.770900000,True
+audio,c,auc,0.746289425,0.746300000,True
+fusion,a,auc,0.603896104,0.603900000,True
+fusion,b,auc,0.610389610,0.610400000,True
+fusion,c,auc,0.607606679,0.607600000,True
+clinica,compartida,auc,0.558209647,0.558200000,True
+audio,macro,auc,0.749690785,0.749700000,True
+fusion,macro,auc,0.607297464,0.607300000,True
+clinica,compartida,brier,0.250956672,0.251000000,True
+fusion,a,brier,0.227900718,0.227900000,True
+fusion,b,brier,0.232625755,0.232600000,True
+fusion,c,brier,0.223783587,0.223800000,True
+clinica,compartida,TP,17.000000000,17.000000000,True
+clinica,compartida,TN,28.000000000,28.000000000,True
+fusion,a,TP,17.000000000,17.000000000,True
+fusion,a,TN,37.000000000,37.000000000,True
+fusion,b,TP,17.000000000,17.000000000,True
+fusion,b,TN,35.000000000,35.000000000,True
+fusion,c,TP,17.000000000,17.000000000,True
+fusion,c,TN,38.000000000,38.000000000,True
+fusion,promedio A-B/A-C,concordancia,0.987500000,0.987500000,True

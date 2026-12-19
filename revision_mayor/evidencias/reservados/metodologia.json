@@ -1,0 +1,14 @@
+{
+  "version": "V4-RC1",
+  "cohorte": "evaluacion retrospectiva excluida del entrenamiento directo; no independiente",
+  "n": 120,
+  "positivos": 22,
+  "negativos": 98,
+  "semilla": 42,
+  "bootstrap_replicas": 5000,
+  "bootstrap": "estratificado por clase, unidad participante, mismas muestras para ramas y telefonos; IC percentiles 2.5 y 97.5",
+  "macro": "media aritmetica de metricas por telefono dentro de cada replica pareada",
+  "restricciones": "predicciones congeladas; sin ajuste de umbral; audio solo AUC y estabilidad continua (sin umbral/calibrador); clinica compartida por construccion; IC descriptivos no ajustados por multiplicidad y condicionados a predicciones guardadas",
+  "sha256_csv": "84fd1e46ad19aedd6cd2a37fa99ef4b13f48125bf5050cfbc6aa255cb5a07632",
+  "reproduccion_manuscrito_coincide": true
+}
